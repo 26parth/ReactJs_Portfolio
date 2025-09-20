@@ -1,0 +1,31 @@
+.project-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100vh;   /* poori screen */
+  /* width: 100%; */
+  background: linear-gradient(135deg, #0a0a0a, #1c1c1c);
+  color: white;
+  padding: 40px;
+  box-sizing: border-box;
+  /* border-color: white;
+  border: 1; */
+  position: relative;
+  z-index: 1; /* overlap avoid */
+}
+
+.cyl {
+  flex: 1;
+  height: 50%;
+  /* width: 100%; */
+  padding-left: 5%;
+
+}
+.project-info{
+  height: 100%;
+  padding-left: 20%;
+}
+.project-left {
+  height: 100%;
+  width: 100%;
+}
