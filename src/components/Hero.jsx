@@ -88,7 +88,7 @@ export default function Hero() {
           className="mt-8 flex justify-center gap-6 text-2xl"
         >
           <a href="https://github.com/26parth" target="_blank" className="hover:text-green-400 transition-all hover:scale-120"><FaGithub /></a>
-          <a href="https://linkedin.com/26parth" target="_blank" className="hover:text-cyan-400 transition-all hover:scale-120"><FaLinkedin /></a>
+          <a href="https://www.linkedin.com/in/26parth?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" className="hover:text-cyan-400 transition-all hover:scale-120"><FaLinkedin /></a>
           <a href="https://twitter.com/parthu0226" target="_blank" className="hover:text-green-400 transition-all hover:scale-120"><FaTwitter /></a>
         </motion.div>
 
