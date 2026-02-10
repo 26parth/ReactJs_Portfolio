@@ -16,7 +16,13 @@ const App = () => {
   const [currentProject, setCurrentProject] = useState(0);
 
   useEffect(() => {
-    const scroll = new LocomotiveScroll();
+    // Locomotive Scroll setup
+    const scroll = new LocomotiveScroll({
+        el: document.querySelector("[data-scroll-container]"),
+        smooth: true,
+        multiplier: 1, // Scroll speed
+    });
+
     return () => scroll.destroy();
   }, []);
 
@@ -25,51 +31,40 @@ const App = () => {
   };
 
   return (
-    <>
+    <div data-scroll-container>
       <Navbar />
-      <Hero />
+      
+      {/* 🏠 HOME SECTION */}
+      <div id="home">
+        <Hero />
+      </div>
 
+      {/* 🚀 PROJECTS SECTION */}
       <section id="projects" className="project-section">
         <div className="project-left">
           <Canvas shadows camera={{ position: [0, 0, 5], fov: 45 }}>
-
-            {/* 🌍 GLOBAL SOFT LIGHT */}
             <ambientLight intensity={1.2} />
-
-            {/* 💡 MAIN FRONT LIGHT */}
-            <directionalLight
-              position={[0, 0, 5]}
-              intensity={2}
-              castShadow
-            />
-
-            {/* 💡 SIDE FILL LIGHT */}
-            <directionalLight
-              position={[-5, 2, 5]}
-              intensity={1.5}
-            />
-
-            {/* 💡 RIM LIGHT FOR DEPTH */}
+            <directionalLight position={[0, 0, 5]} intensity={2} castShadow />
+            <directionalLight position={[-5, 2, 5]} intensity={1.5} />
             <pointLight position={[0, 2, -3]} intensity={1.2} />
-
-            {/* 🌆 HDR ENVIRONMENT (REFLECTION MAGIC) */}
             <Environment preset="city" />
-
             <OrbitControls enableZoom={false} />
             <Cyl image={projects[currentProject].image} />
-
           </Canvas>
         </div>
-
-        <ProjectsPage
-          current={currentProject}
-          nextProject={nextProject}
-        />
+        <ProjectsPage current={currentProject} nextProject={nextProject} />
       </section>
 
-      <AboutPage />
-      <ContactPage />
-    </>
+      {/* 👤 ABOUT SECTION */}
+      <div id="about">
+        <AboutPage />
+      </div>
+
+      {/* 📞 CONTACT SECTION */}
+      <div id="contact">
+        <ContactPage />
+      </div>
+    </div>
   );
 };
 
