@@ -1,31 +1,97 @@
 .project-section {
+  min-height: 100vh;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: 100vh;   /* poori screen */
-  /* width: 100%; */
-  background: linear-gradient(135deg, #0a0a0a, #1c1c1c);
+  justify-content: center;
+  padding: 80px 5%;
+  /* Hero jaisa deep black background */
+  background: #000000; 
   color: white;
-  padding: 40px;
-  box-sizing: border-box;
-  /* border-color: white;
-  border: 1; */
+  flex-wrap: wrap;
+  gap: 60px;
   position: relative;
-  z-index: 1; /* overlap avoid */
+  overflow: hidden;
 }
 
-.cyl {
-  flex: 1;
-  height: 50%;
-  /* width: 100%; */
-  padding-left: 5%;
+/* Hero jaise Background Glows add karne ke liye */
+.project-section::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: #22c55e; /* green-500 */
+  opacity: 0.1;
+  filter: blur(150px);
+  border-radius: 50%;
+  top: -100px;
+  left: -100px;
+}
 
-}
-.project-info{
-  height: 100%;
-  padding-left: 20%;
-}
+/* LEFT 3D AREA */
 .project-left {
-  height: 100%;
-  width: 100%;
+  flex: 1;
+  min-width: 300px;
+  height: 450px;
+  z-index: 1;
 }
+
+/* RIGHT CONTENT */
+.project-info {
+  flex: 1;
+  min-width: 300px;
+  max-width: 550px;
+  z-index: 1;
+  text-align: left;
+}
+
+/* HEADING: Hero section jaisa gradient */
+.project-info h2 {
+  font-size: 42px;
+  font-weight: 800; /* Extra bold like Hero */
+  margin-bottom: 20px;
+  background: linear-gradient(to right, #4ade80, #22d3ee); /* green-400 to cyan-400 */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* DESCRIPTION: Hero jaisa gray-300 color */
+.project-info p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #d1d5db; /* gray-300 */
+  margin-bottom: 35px;
+}
+
+/* MAIN BUTTON: Hero section button style */
+.project-info button {
+  padding: 14px 32px;
+  background: linear-gradient(to right, #4ade80, #22d3ee); /* Hero colors */
+  border: none;
+  border-radius: 9999px; /* Pill shape */
+  color: black;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 10px 15px -3px rgba(74, 222, 128, 0.3);
+}
+
+.project-info button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .project-section {
+    flex-direction: column;
+    text-align: center;
+  }
+  .project-info {
+    text-align: center;
+  }
+}
+.project-section {
+  /* Baki purana code... */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+}
+

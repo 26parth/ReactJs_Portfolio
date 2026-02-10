@@ -4,6 +4,9 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
+  /* Hero jaisa Black Background */
+  background: #000000; 
+  color: white;
 }
 
 .about-container {
@@ -17,6 +20,16 @@
   flex: 1;
 }
 
+/* Heading: Hero jaisa Gradient */
+.about-left h2 {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #4ade80, #22d3ee); /* Green-400 to Cyan-400 */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .about-right {
   flex: 1;
   display: flex;
@@ -24,12 +37,13 @@
   align-items: center;
 }
 
+/* Profile Pic Border: Hero Cyan Color */
 .profile-pic img {
   width: 300px;
   height: 300px;
   border-radius: 50%;
   object-fit: cover;
-  border: 5px solid #0bb0da;
+  border: 5px solid #22d3ee; /* Hero Cyan */
   transition: transform 0.3s ease;
 }
 
@@ -37,10 +51,10 @@
   transform: scale(1.05);
 }
 
-/* Education card fill effect */
+/* Education card: Hero style colors */
 .edu-card {
   position: relative;
-  background: #222;
+  background: #111; /* Dark Black/Gray */
   color: #fff;
   padding: 15px;
   margin-bottom: 10px;
@@ -57,7 +71,8 @@
   left: 0;
   width: 0%;
   height: 100%;
-  background-color: cyan;
+  /* Hero Gradient for fill */
+  background: linear-gradient(90deg, #4ade80, #22d3ee);
   border-radius: 10px;
   z-index: -1;
   transition: width 0.6s ease;
@@ -67,19 +82,16 @@
   width: var(--fill);
 }
 
-/* Keep text on top of fill */
 .edu-card h3,
 .edu-card p {
   position: relative;
   z-index: 1;
 }
 
-/* Hover transform + shadow */
 .edu-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+  box-shadow: 0 5px 15px rgba(74, 222, 128, 0.2); /* Green glow */
 }
-
 
 .skills {
   display: flex;
@@ -88,13 +100,13 @@
   margin-top: 20px;
 }
 
-/* Skill Card with Hover Fill Progress */
+/* Skill Card: Hero style colors */
 .skill-card {
   position: relative;
   display: flex;
   align-items: center;
   gap: 5px;
-  background: #333;
+  background: #111; /* Dark Black/Gray */
   color: #fff;
   padding: 8px 12px;
   border-radius: 8px;
@@ -110,7 +122,8 @@
   left: 0;
   width: 0%;
   height: 100%;
-  background-color: cyan;
+  /* Hero Gradient for fill */
+  background: linear-gradient(90deg, #4ade80, #22d3ee);
   border-radius: 8px;
   z-index: -1;
   transition: width 0.6s ease;
@@ -131,13 +144,13 @@
   transform: scale(1.05);
 }
 
-/* Resume Button */
+/* Resume Button: Hero button style */
 .resume-btn {
   position: relative;
   display: inline-block;
   margin-top: 20px;
   padding: 12px 25px;
-  background: linear-gradient(45deg, hsl(30, 4%, 10%), #2b2929);
+  background: #111;
   color: #fff;
   border-radius: 50px;
   font-weight: bold;
@@ -145,6 +158,7 @@
   overflow: hidden;
   z-index: 1;
   transition: color 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .resume-btn::before {
@@ -154,7 +168,8 @@
   left: 0;
   width: 0%;
   height: 100%;
-  background-color: cyan;
+  /* Hero Gradient for fill */
+  background: linear-gradient(90deg, #4ade80, #22d3ee);
   border-radius: 50px;
   z-index: -1;
   transition: width 0.5s ease;
@@ -167,5 +182,9 @@
 .resume-btn:hover {
   color: #000;
   transform: scale(1.1);
-  box-shadow: 0 0 15px #ffc107;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+}
+.about-section {
+  /* Aapka baki code wahi rahega... */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Ye Contact page se pehle line layega */
 }

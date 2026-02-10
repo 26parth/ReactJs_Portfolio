@@ -1,28 +1,49 @@
-import React from "react";
 import { motion } from "framer-motion";
+import { memo } from "react";
+
+const text = "Fullstack Developer";
+
+const container = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.04, // smoother than delay
+    },
+  },
+};
+
+const child = {
+  hidden: { y: -80, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      type: "spring",
+      stiffness: 120,
+      damping: 12,
+    },
+  },
+};
 
 const FallingText = () => {
-  const text = "Full-Stack Developer !!";
-
   return (
-    <div className="flex">
-      {text.split("").map((char, index) => (
+    <motion.div
+      variants={container}
+      initial="hidden"
+      animate="visible"
+      className="flex flex-wrap justify-center text-center px-4"
+    >
+      {text.split("").map((char, i) => (
         <motion.span
-          key={index}
-          initial={{ y: -50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{
-            delay: index * 0.1, // fast rakha
-            duration: 0.5,       // fixed duration
-            ease: "easeOut",     // smooth easing
-          }}
-          className="navtext text-xl md:text-5xl font-extrabold text-green-400 mx-[1px]"
+          key={i}
+          variants={child}
+          className="text-2xl md:text-5xl font-extrabold text-green-400 mx-[2px] transform-gpu will-change-transform"
         >
           {char}
         </motion.span>
       ))}
-    </div>
+    </motion.div>
   );
 };
 
-export default FallingText;
+export default memo(FallingText);

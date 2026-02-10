@@ -1,95 +1,75 @@
-import React from "react";
-import Navbar from "./components/Navbar"; //yes 
+import React, { useEffect, useState } from "react";
+import Navbar from "./components/Navbar";
 import { Canvas } from "@react-three/fiber";
-import Computer from "../public/Computer";
-import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
-import FallingText from "./components/FallingText"; //yes 
-
-import Cyl from "./components/Cyl"; //yes   
+import { OrbitControls, Environment } from "@react-three/drei";
+import Cyl from "./components/Cyl";
+import AboutPage from "./pages/AboutPage";
+import ContactPage from "./pages/ContactPage";
+import ProjectsPage from "./pages/ProjectsPage";
+import projects from "./data/projects";
+import LocomotiveScroll from "locomotive-scroll";
 import "./styles/Project.css";
 import "./styles/About.css";
-
-import AboutPage from "./pages/AboutPage"; //yes 
-import ContactPage from "./pages/ContactPage"; //yes
-import ProjectsPage from "./pages/ProjectsPage"; //yes   
-import LocomotiveScroll from 'locomotive-scroll';
-
-
-
-
-
+import Hero from "./components/Hero";
 
 const App = () => {
+  const [currentProject, setCurrentProject] = useState(0);
 
-const locomotiveScroll = new LocomotiveScroll();
+  useEffect(() => {
+    const scroll = new LocomotiveScroll();
+    return () => scroll.destroy();
+  }, []);
+
+  const nextProject = () => {
+    setCurrentProject((prev) => (prev + 1) % projects.length);
+  };
 
   return (
     <>
+      <Navbar />
+      <Hero />
 
-      <div className="w-full h-screen bg-black">
-        <Navbar />
-
-        {/* Hero Section */}
-        <div className="w-full h-[calc(100vh-100px)] flex items-center justify-center px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between w-full max-w-7xl">
-
-            {/* Left Side - 3D Computer */}
-            <div className="w-full md:w-1/2 h-[700px] pt-30">
-              <Canvas>
-                <Computer />
-                <ambientLight intensity={4.5} />
-                <OrbitControls enableZoom={false} />
-                <Environment preset="sunset" background={false} />
-                <ContactShadows opacity={0.6} scale={25} blur={0.4} />
-              </Canvas>
-            </div>
-
-            {/* Right Side - Falling Text */}
-            <div className="navtext w-full md:w-1/2 mt-8 md:mt-0 flex justify-center md:justify-start">
-              <FallingText />
-            </div>
-          </div>
-        </div>
-      </div>
-      {/* <About /> */}
-
-      {/* Project Section */}
-      <div className="project-section">
-        {/* Left Side - Cylinder */}
+      <section id="projects" className="project-section">
         <div className="project-left">
-          
-          <Canvas camera={{ fov: 60 }}  >
-            <ambientLight intensity={1} />
-            <OrbitControls />
-            <Cyl />
+          <Canvas shadows camera={{ position: [0, 0, 5], fov: 45 }}>
+
+            {/* 🌍 GLOBAL SOFT LIGHT */}
+            <ambientLight intensity={1.2} />
+
+            {/* 💡 MAIN FRONT LIGHT */}
+            <directionalLight
+              position={[0, 0, 5]}
+              intensity={2}
+              castShadow
+            />
+
+            {/* 💡 SIDE FILL LIGHT */}
+            <directionalLight
+              position={[-5, 2, 5]}
+              intensity={1.5}
+            />
+
+            {/* 💡 RIM LIGHT FOR DEPTH */}
+            <pointLight position={[0, 2, -3]} intensity={1.2} />
+
+            {/* 🌆 HDR ENVIRONMENT (REFLECTION MAGIC) */}
+            <Environment preset="city" />
+
+            <OrbitControls enableZoom={false} />
+            <Cyl image={projects[currentProject].image} />
+
           </Canvas>
-
         </div>
 
-        {/* Right Side - Project Info */}
-        <div className="project-right">
-          <ProjectsPage />
-        </div>
-      </div>
+        <ProjectsPage
+          current={currentProject}
+          nextProject={nextProject}
+        />
+      </section>
 
-
-
-
-      {/* <Cyl/> */}
       <AboutPage />
       <ContactPage />
-      {/* <ProjectsPage/> */}
-
-      {/* <AboutProgress/> */}
-      {/* <Projects/> */}
-      {/* <ProjectSection/> */}
-      {/* <Projects/> */}
-
-      {/* <Project/> */}
-
-      {/* <Contact/> */}
     </>
-
   );
 };
 
