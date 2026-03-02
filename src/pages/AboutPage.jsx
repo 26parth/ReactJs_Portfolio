@@ -152,7 +152,7 @@ export default function AboutPage() {
 
             <div className="space-y-6">
               {[
-                { title: "BCA Graduate", sub: "Gujarat University", date: "2022-25" },
+                { title: "BCA Graduate", sub: "Kadi Sarva Vishwavidyalaya", date: "2022-25" },
                 { title: "12th Standard", sub: "GSHEB", date: "2022" },
                 { title: "10th Standard", sub: "GSHEB", date: "2020" }
               ].map((edu, idx) => (
