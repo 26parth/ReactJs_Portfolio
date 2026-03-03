@@ -15,7 +15,7 @@ const projects = [
     desc: "A comprehensive MERN stack platform designed for educational institutions. It features student admission management, automated certification, and secure payment gateway integration.",
     tech: ["MongoDB", "Express", "React", "Node.js"],
     image: "/project2.jpg",
-    live: "#",
+    live: "skywayitsolution-git-main-26parths-projects.vercel.app",
     github: "https://github.com/26parth"
   },
   {
